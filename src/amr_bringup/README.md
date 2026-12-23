@@ -22,8 +22,8 @@ cd ~ && git clone https://github.com/YDLIDAR/YDLidar-SDK.git
 cd YDLidar-SDK && mkdir -p build && cd build
 cmake .. && make -j4 && sudo make install
 
-# ROS 2 드라이버
-cd ~/ros2_ws/src && git clone https://github.com/YDLIDAR/ydlidar_ros2_driver.git
+# ROS 2 드라이버: 저장소 맨 위 폴더에서
+vcs import --recursive src < dependencies.repos
 ```
 
 ## 2. 빌드

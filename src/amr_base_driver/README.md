@@ -4,16 +4,14 @@ STS3215 서보 2개로 움직이는 차동구동 AMR용 ROS 2 Jazzy 드라이버
 
 ```
 teleop_twist_keyboard ──/cmd_vel──▶ amr_base_driver ──USB──▶ Waveshare 어댑터 ──▶ 서보 ID1(L), ID2(R)
-                                       ├─▶ /odom, TF(odom → base_link)
+                                       ├─▶ /odom, TF(odom → base_footprint)
                                        ├─▶ /joint_states (바퀴 조인트)
                                        └─▶ /battery_state (서보가 읽은 전압)
 ```
 
 ## 설치
 ```bash
-cd ~/ros2_ws/src
-unzip ~/Downloads/amr_base_driver.zip
-cd ~/ros2_ws
+# 저장소 맨 위 폴더에서
 rosdep install --from-paths src --ignore-src -y   # python3-serial 등
 colcon build --packages-select amr_base_driver --symlink-install
 source install/setup.bash
@@ -46,11 +44,11 @@ ros2 topic echo /battery_state --field voltage
 | 이름 | 기본값 | 설명 |
 |---|---|---|
 | left_sign / right_sign | -1 / 1 | 서보 + 방향이 로봇 전진인지 (테스트로 확인한 값) |
-| wheel_radius / wheel_separation | 0.03208 / 0.257722 | xacro 값 |
+| wheel_radius / wheel_separation | 0.03208 / 0.245 | 바퀴 간격은 설계값 0.257722 대신 조정한 값 |
 | right_scale | 1.0 | 직진 쏠림 보정 |
 | max_linear / max_angular | 0.12 / 0.8 | 속도 상한 |
 | cmd_timeout | 0.5 | cmd_vel 끊기면 정지 |
-| base_frame | base_link | URDF 최상위 링크 |
+| base_frame | base_footprint | URDF 최상위 링크 |
 | left_joint / right_joint | left_wheel_joint / right_wheel_joint | URDF 바퀴 조인트 이름 |
 | publish_tf | true | 나중에 EKF 쓰면 false |
 
