@@ -1,0 +1,15 @@
+bottom: null
+up_dir: -1
+down: 180
+up: 2450
+min: 150
+max: 2600
+speed: 400
+acc: 10
+extract: 3300
+extract_speed: 250
+steps_per_mm: 54
+stall_time: 1.0
+off_after_down: true
+servo_id: 6
+saved: '2026-12-21 14:50:15'

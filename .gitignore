@@ -1,0 +1,13 @@
+# colcon 빌드 결과물
+build/
+install/
+log/
+# 외부 패키지 (dependencies.repos 로 받음)
+src/ydlidar_ros2_driver/
+src/ros_witmotion/
+# 파이썬, 편집기, 백업
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+*.bak*

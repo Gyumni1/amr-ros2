@@ -1,0 +1,17 @@
+led_node:
+  ros__parameters:
+    backend: spi              # spi (파이 실물) | console (터미널 미리보기)
+    color_order: GRB
+    rear_count: 11            # 파이 -> 후방 11개 -> 전방 8개
+    front_count: 8
+    brightness: 0.3           # 0~1
+    rate: 50.0
+    frame_time: 0.45          # 인사 애니메이션 한 단계 (초). 느리게 하려면 늘리기
+    fade: 0.2                 # 켜지고 꺼지는 부드러움 (초)
+    blink_hz: 4.0             # 배터리 경고 깜빡임 (초당)
+    heartbeat_timeout: 3.0    # UI 신호가 이 시간 없으면 LED 끔
+    color_idle: [140, 255, 220]       # 청록
+    color_drive: [170, 200, 255]      # 푸른빛 흰색
+    color_done: [0, 255, 60]          # 초록
+    color_low_battery: [255, 100, 0]  # 주황
+    color_emergency: [255, 0, 0]      # 빨강

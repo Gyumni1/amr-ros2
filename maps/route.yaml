@@ -1,0 +1,28 @@
+initial_pose:
+  x: 2.342
+  y: -1.656
+  yaw: 3.133
+goals:
+- name: goal1
+  waypoints: []
+  pose:
+    x: 0.018
+    y: 0.192
+    yaw: 3.126
+  wait: 2.0
+- name: goal2
+  waypoints:
+  - x: 0.143
+    y: -1.721
+  pose:
+    x: 0.105
+    y: -1.795
+    yaw: -0.024
+  wait: 2.0
+- name: goal3
+  waypoints: []
+  pose:
+    x: 2.106
+    y: -2.056
+    yaw: -0.037
+  wait: 2.0

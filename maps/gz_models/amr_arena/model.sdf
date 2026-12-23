@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<!-- make_arena.py 가 /home/gyum/ros2_ws/install/amr_gazebo/share/amr_gazebo/config/arena.yaml 에서 만든 파일 (직접 고치지 말고 arena.yaml 수정 후 다시 생성) -->
+<sdf version="1.8">
+  <model name="amr_arena">
+    <static>true</static>
+    <link name="walls">
+      <visual name="left_v"><pose>-0.3000 -0.7850 0.1300 0 0 1.57080</pose><geometry><box><size>3.6000 0.0500 0.2600</size></box></geometry><material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.78 0.78 0.76 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="left_c"><pose>-0.3000 -0.7850 0.1300 0 0 1.57080</pose><geometry><box><size>3.6000 0.0500 0.2600</size></box></geometry></collision>
+      <visual name="left_stripe_v"><pose>-0.3000 -0.7850 0.2800 0 0 1.57080</pose><geometry><box><size>3.6000 0.0500 0.0400</size></box></geometry><material><ambient>0.98 0.78 0.05 1</ambient><diffuse>0.98 0.78 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="left_stripe_c"><pose>-0.3000 -0.7850 0.2800 0 0 1.57080</pose><geometry><box><size>3.6000 0.0500 0.0400</size></box></geometry></collision>
+      <visual name="right_v"><pose>2.7000 -0.7850 0.1300 0 0 1.57080</pose><geometry><box><size>3.6000 0.0500 0.2600</size></box></geometry><material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.78 0.78 0.76 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="right_c"><pose>2.7000 -0.7850 0.1300 0 0 1.57080</pose><geometry><box><size>3.6000 0.0500 0.2600</size></box></geometry></collision>
+      <visual name="right_stripe_v"><pose>2.7000 -0.7850 0.2800 0 0 1.57080</pose><geometry><box><size>3.6000 0.0500 0.0400</size></box></geometry><material><ambient>0.98 0.78 0.05 1</ambient><diffuse>0.98 0.78 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="right_stripe_c"><pose>2.7000 -0.7850 0.2800 0 0 1.57080</pose><geometry><box><size>3.6000 0.0500 0.0400</size></box></geometry></collision>
+      <visual name="top_v"><pose>1.2000 0.9900 0.1300 0 0 0.00000</pose><geometry><box><size>3.0500 0.0500 0.2600</size></box></geometry><material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.78 0.78 0.76 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="top_c"><pose>1.2000 0.9900 0.1300 0 0 0.00000</pose><geometry><box><size>3.0500 0.0500 0.2600</size></box></geometry></collision>
+      <visual name="top_stripe_v"><pose>1.2000 0.9900 0.2800 0 0 0.00000</pose><geometry><box><size>3.0500 0.0500 0.0400</size></box></geometry><material><ambient>0.98 0.78 0.05 1</ambient><diffuse>0.98 0.78 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="top_stripe_c"><pose>1.2000 0.9900 0.2800 0 0 0.00000</pose><geometry><box><size>3.0500 0.0500 0.0400</size></box></geometry></collision>
+      <visual name="bottom_v"><pose>1.2000 -2.5600 0.1300 0 0 0.00000</pose><geometry><box><size>3.0500 0.0500 0.2600</size></box></geometry><material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.78 0.78 0.76 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="bottom_c"><pose>1.2000 -2.5600 0.1300 0 0 0.00000</pose><geometry><box><size>3.0500 0.0500 0.2600</size></box></geometry></collision>
+      <visual name="bottom_stripe_v"><pose>1.2000 -2.5600 0.2800 0 0 0.00000</pose><geometry><box><size>3.0500 0.0500 0.0400</size></box></geometry><material><ambient>0.98 0.78 0.05 1</ambient><diffuse>0.98 0.78 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="bottom_stripe_c"><pose>1.2000 -2.5600 0.2800 0 0 0.00000</pose><geometry><box><size>3.0500 0.0500 0.0400</size></box></geometry></collision>
+      <visual name="part_a_v"><pose>0.8750 0.5200 0.1500 0 0 0.00000</pose><geometry><box><size>1.4000 0.0500 0.3000</size></box></geometry><material><ambient>0.98 0.78 0.05 1</ambient><diffuse>0.98 0.78 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="part_a_c"><pose>0.8750 0.5200 0.1500 0 0 0.00000</pose><geometry><box><size>1.4000 0.0500 0.3000</size></box></geometry></collision>
+      <visual name="part_b_v"><pose>2.2750 0.5200 0.1500 0 0 0.00000</pose><geometry><box><size>0.5000 0.0500 0.3000</size></box></geometry><material><ambient>0.98 0.78 0.05 1</ambient><diffuse>0.98 0.78 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="part_b_c"><pose>2.2750 0.5200 0.1500 0 0 0.00000</pose><geometry><box><size>0.5000 0.0500 0.3000</size></box></geometry></collision>
+      <visual name="pillar1_v"><pose>1.8400 -0.7400 0.2000 0 0 0</pose><geometry><cylinder><radius>0.0600</radius><length>0.4000</length></cylinder></geometry><material><ambient>0.98 0.78 0.05 1</ambient><diffuse>0.98 0.78 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="pillar1_c"><pose>1.8400 -0.7400 0.2000 0 0 0</pose><geometry><cylinder><radius>0.0600</radius><length>0.4000</length></cylinder></geometry></collision>
+      <visual name="pillar1_band0_v"><pose>1.8400 -0.7400 0.1400 0 0 0</pose><geometry><cylinder><radius>0.0620</radius><length>0.0400</length></cylinder></geometry><material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.08 0.08 0.08 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="pillar1_band1_v"><pose>1.8400 -0.7400 0.3000 0 0 0</pose><geometry><cylinder><radius>0.0620</radius><length>0.0400</length></cylinder></geometry><material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.08 0.08 0.08 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="mark_start"><pose>2.342 -1.656 0.002 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>0.002</length></cylinder></geometry>
+        <material><ambient>0.1 0.8 0.2 1</ambient><diffuse>0.1 0.8 0.2 1</diffuse></material></visual>
+      <visual name="mark_start_dir"><pose>2.252 -1.655 0.004 0 0 3.1330</pose><geometry><box><size>0.18 0.03 0.002</size></box></geometry>
+        <material><ambient>0.1 0.8 0.2 1</ambient><diffuse>0.1 0.8 0.2 1</diffuse></material></visual>
+      <visual name="mark_goal0"><pose>0.256 0.200 0.002 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>0.002</length></cylinder></geometry>
+        <material><ambient>0.1 0.3 0.95 1</ambient><diffuse>0.1 0.3 0.95 1</diffuse></material></visual>
+      <visual name="mark_goal0_dir"><pose>0.166 0.207 0.004 0 0 3.0680</pose><geometry><box><size>0.18 0.03 0.002</size></box></geometry>
+        <material><ambient>0.1 0.3 0.95 1</ambient><diffuse>0.1 0.3 0.95 1</diffuse></material></visual>
+      <visual name="mark_goal0_wp0"><pose>0.746 0.200 0.002 0 0 0</pose><geometry><cylinder><radius>0.035</radius><length>0.002</length></cylinder></geometry>
+        <material><ambient>0.95 0.8 0.1 1</ambient><diffuse>0.95 0.8 0.1 1</diffuse></material></visual>
+      <visual name="mark_goal1"><pose>0.089 -1.979 0.002 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>0.002</length></cylinder></geometry>
+        <material><ambient>0.1 0.3 0.95 1</ambient><diffuse>0.1 0.3 0.95 1</diffuse></material></visual>
+      <visual name="mark_goal1_dir"><pose>0.179 -1.985 0.004 0 0 -0.0670</pose><geometry><box><size>0.18 0.03 0.002</size></box></geometry>
+        <material><ambient>0.1 0.3 0.95 1</ambient><diffuse>0.1 0.3 0.95 1</diffuse></material></visual>
+      <visual name="mark_goal1_wp0"><pose>0.143 -1.721 0.002 0 0 0</pose><geometry><cylinder><radius>0.035</radius><length>0.002</length></cylinder></geometry>
+        <material><ambient>0.95 0.8 0.1 1</ambient><diffuse>0.95 0.8 0.1 1</diffuse></material></visual>
+      <visual name="mark_goal2"><pose>2.106 -2.056 0.002 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>0.002</length></cylinder></geometry>
+        <material><ambient>0.1 0.3 0.95 1</ambient><diffuse>0.1 0.3 0.95 1</diffuse></material></visual>
+      <visual name="mark_goal2_dir"><pose>2.196 -2.059 0.004 0 0 -0.0370</pose><geometry><box><size>0.18 0.03 0.002</size></box></geometry>
+        <material><ambient>0.1 0.3 0.95 1</ambient><diffuse>0.1 0.3 0.95 1</diffuse></material></visual>
+    </link>
+  </model>
+</sdf>

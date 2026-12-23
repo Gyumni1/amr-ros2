@@ -1,0 +1,14 @@
+# 경로 파일 예시 (보통은 record_route.py 로 만들어서 ~/maps/route.yaml 에 저장)
+# 좌표 단위: m, 각도(yaw) 단위: rad (0 = 지도 +x 방향, +1.57 = 왼쪽 90도)
+initial_pose: {x: 0.0, y: 0.0, yaw: 0.0}     # 로봇을 항상 두는 시작 자리
+goals:
+  - name: goal1
+    waypoints:                                 # 멈추지 않고 지나가는 점 (방향은 자동)
+      - {x: 0.8, y: 0.0}
+      - {x: 1.5, y: -0.5}
+    pose: {x: 2.0, y: -1.4, yaw: -1.57}        # 도착 위치와 방향
+    wait: 2.0                                  # 도착 후 대기 (초)
+  - name: goal2
+    waypoints: []
+    pose: {x: 0.5, y: -1.8, yaw: 3.14}
+    wait: 2.0

@@ -1,0 +1,27 @@
+# YDLIDAR X4 Pro (ydlidar_ros2_driver)
+# port 는 launch 인자 lidar_port 로 지정
+ydlidar_ros2_driver_node:
+  ros__parameters:
+    port: /dev/ttyUSB0
+    frame_id: laser_link          # amr_description URDF 의 라이다 링크
+    ignore_array: ""
+    baudrate: 128000              # X4 / X4 Pro
+    lidar_type: 1                 # 1 = TYPE_TRIANGLE
+    device_type: 0                # 0 = SERIAL
+    sample_rate: 5
+    abnormal_check_count: 4
+    fixed_resolution: true
+    reversion: true
+    inverted: true
+    auto_reconnect: true
+    isSingleChannel: true
+    intensity: false
+    support_motor_dtr: false
+    angle_max: 98.0      # 왼쪽 끝
+    angle_min: -94.0     # 오른쪽 끝
+    #angle_max: 180.0
+    #angle_min: -180.0
+    range_max: 12.0
+    range_min: 0.1
+    frequency: 10.0
+    invalid_range_is_inf: false

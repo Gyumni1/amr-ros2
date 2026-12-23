@@ -1,0 +1,10 @@
+# vcs import --recursive src < dependencies.repos
+repositories:
+  ydlidar_ros2_driver:
+    type: git
+    url: https://github.com/fordft/ydlidar_ros2_driver_jazzy.git
+    version: f88809baab72a229e499015e16257c4c29ef50e6
+  ros_witmotion:
+    type: git
+    url: https://github.com/Falkor-Robot/ros_witmotion.git
+    version: iron

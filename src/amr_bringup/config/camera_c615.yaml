@@ -1,0 +1,11 @@
+# Logitech C615 (usb_cam) - robot.launch.py 에서 사용
+/camera/usb_cam:
+  ros__parameters:
+    video_device: /dev/amr_camera
+    image_width: 640
+    image_height: 480
+    framerate: 15.0
+    pixel_format: yuyv2rgb
+    frame_id: camera_link
+    camera_name: c615
+    ".image_raw.compressed.jpeg_quality": 70

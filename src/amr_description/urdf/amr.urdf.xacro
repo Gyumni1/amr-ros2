@@ -1,0 +1,217 @@
+<?xml version="1.0"?>
+<!--
+  AMR URDF draft (ROS 2 Jazzy)
+  - Source: Inventor "semi fixed URDF.iam" (wheel diameter 64.16, axle height 32.08)
+  - REP-103: X forward (camera side), Y left, Z up / units m, rad
+  - REP-105: base_footprint (floor) -> base_link (axle midpoint = rotation center)
+  - Meshes: meshes/*.stl are already in each link's own frame and in meters, so origin is 0 and no scale is needed
+  - Look for TODO: values that must be checked on the real robot (mass, LiDAR height and 0° direction, IMU direction)
+
+  Usage:
+    xacro amr.urdf.xacro                  # meshes
+    xacro amr.urdf.xacro use_mesh:=false  # boxes/cylinders only
+-->
+<robot name="amr" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="use_mesh" default="true"/>
+  <xacro:property name="use_mesh" value="$(arg use_mesh)"/>
+  <xacro:property name="mesh_dir" value="package://amr_description/meshes"/>
+
+  <!-- ===================== Dimensions (m) ===================== -->
+  <!-- Wheels -->
+  <xacro:property name="wheel_radius"     value="0.03208"/>
+  <xacro:property name="wheel_width"      value="0.026"/>
+  <xacro:property name="wheel_separation" value="0.257722"/>
+  <xacro:property name="wheel_mass"       value="0.15"/>   <!-- TODO: weigh one wheel -->
+
+  <!-- Body: nominal 420 x 288, base_link is 0.2 mm behind the body center (front +0.2102 / rear -0.2098) -->
+  <xacro:property name="body_x_off" value="0.0002"/>
+  <xacro:property name="body_l"     value="0.420"/>
+  <xacro:property name="body_w"     value="0.288"/>
+  <xacro:property name="base_mass"  value="5.0"/>   <!-- TODO: whole robot weight minus the two wheels -->
+
+  <!-- ===================== Materials ===================== -->
+  <material name="body_grey"><color rgba="0.75 0.75 0.78 1.0"/></material>
+  <material name="tire_black"><color rgba="0.1 0.1 0.1 1.0"/></material>
+  <material name="sensor_blue"><color rgba="0.2 0.4 0.9 1.0"/></material>
+  <material name="sensor_red"><color rgba="0.9 0.2 0.2 1.0"/></material>
+
+  <!-- ===================== Inertia macros ===================== -->
+  <xacro:macro name="box_inertial" params="m x y z *origin">
+    <inertial>
+      <xacro:insert_block name="origin"/>
+      <mass value="${m}"/>
+      <inertia ixx="${m*(y*y+z*z)/12}" ixy="0" ixz="0"
+               iyy="${m*(x*x+z*z)/12}" iyz="0"
+               izz="${m*(x*x+y*y)/12}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- Cylinder whose axis is the Y axis (wheel) -->
+  <xacro:macro name="wheel_inertial" params="m r h">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="${m}"/>
+      <inertia ixx="${m*(3*r*r+h*h)/12}" ixy="0" ixz="0"
+               iyy="${m*r*r/2}" iyz="0"
+               izz="${m*(3*r*r+h*h)/12}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- ===================== base_footprint ===================== -->
+  <!-- Point on the floor: no visual, collision or inertial -->
+  <link name="base_footprint"/>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 ${wheel_radius}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ===================== base_link ===================== -->
+  <link name="base_link">
+    <visual>
+      <xacro:if value="${use_mesh}">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry><mesh filename="${mesh_dir}/base_link.stl"/></geometry>
+      </xacro:if>
+      <xacro:unless value="${use_mesh}">
+        <origin xyz="${body_x_off} 0 0.02095" rpy="0 0 0"/>
+        <geometry><box size="${body_l} ${body_w} 0.0681"/></geometry>
+      </xacro:unless>
+      <material name="body_grey"/>
+    </visual>
+    <xacro:unless value="${use_mesh}">
+      <visual>
+        <origin xyz="-0.0618 0 0.0791" rpy="0 0 0"/>
+        <geometry><box size="0.296 ${body_w} 0.0482"/></geometry>
+        <material name="body_grey"/>
+      </visual>
+      <visual>
+        <origin xyz="0.1482 0 0.0917" rpy="0 0 0"/>
+        <geometry><box size="0.124 ${body_w} 0.023"/></geometry>
+        <material name="body_grey"/>
+      </visual>
+    </xacro:unless>
+
+    <!-- Collision: 3 boxes (LiDAR bay z 0.055~0.080 left open) -->
+    <collision>  <!-- A: lower -->
+      <origin xyz="${body_x_off} 0 0.02095" rpy="0 0 0"/>
+      <geometry><box size="${body_l} ${body_w} 0.0681"/></geometry>
+    </collision>
+    <collision>  <!-- B: rear upper -->
+      <origin xyz="-0.0618 0 0.0791" rpy="0 0 0"/>
+      <geometry><box size="0.296 ${body_w} 0.0482"/></geometry>
+    </collision>
+    <collision>  <!-- C: front roof -->
+      <origin xyz="0.1482 0 0.0917" rpy="0 0 0"/>
+      <geometry><box size="0.124 ${body_w} 0.023"/></geometry>
+    </collision>
+
+    <!-- Inertial: approximated by one whole-body box. TODO: refine after measuring mass and center of mass -->
+    <xacro:box_inertial m="${base_mass}" x="${body_l}" y="${body_w}" z="0.1163">
+      <origin xyz="${body_x_off} 0 0.04505" rpy="0 0 0"/>
+    </xacro:box_inertial>
+  </link>
+
+  <!-- ===================== Wheels ===================== -->
+  <xacro:macro name="wheel" params="side y_sign">
+    <link name="${side}_wheel">
+      <visual>
+        <xacro:if value="${use_mesh}">
+          <origin xyz="0 0 0" rpy="0 0 0"/>
+          <geometry><mesh filename="${mesh_dir}/${side}_wheel.stl"/></geometry>
+        </xacro:if>
+        <xacro:unless value="${use_mesh}">
+          <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+          <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
+        </xacro:unless>
+        <material name="tire_black"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+        <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
+      </collision>
+      <xacro:wheel_inertial m="${wheel_mass}" r="${wheel_radius}" h="${wheel_width}"/>
+    </link>
+
+    <joint name="${side}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${side}_wheel"/>
+      <origin xyz="0 ${y_sign*wheel_separation/2} 0" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:wheel side="left"  y_sign="1"/>
+  <xacro:wheel side="right" y_sign="-1"/>
+
+  <!-- ===================== Casters (TODO, later) =====================
+       Mount centers: front (0.169, ±0.0964), rear (-0.1686, ±0.0964)
+       Gazebo needs casters, otherwise the robot tips over. Add them when the caster size is decided.
+  -->
+
+  <!-- ===================== Sensors ===================== -->
+  <!-- Fixed sensor frame + its own mesh (or a small box) -->
+  <xacro:macro name="sensor_link" params="name mesh xyz rpy box mat">
+    <link name="${name}">
+      <visual>
+        <xacro:if value="${use_mesh}">
+          <origin xyz="0 0 0" rpy="0 0 0"/>
+          <geometry><mesh filename="${mesh_dir}/${mesh}.stl"/></geometry>
+        </xacro:if>
+        <xacro:unless value="${use_mesh}">
+          <origin xyz="0 0 0" rpy="0 0 0"/>
+          <geometry><box size="${box}"/></geometry>
+        </xacro:unless>
+        <material name="${mat}"/>
+      </visual>
+    </link>
+    <joint name="${name}_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="${name}"/>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- LiDAR: center of the Φ66.3 head. TODO: check the scan-plane height on the datasheet, and which way the 0° direction points -->
+  <xacro:sensor_link name="laser_link" mesh="laser_link"
+                     xyz="0.1287 0 0.0689" rpy="0 0 0"
+                     box="0.066 0.066 0.019" mat="sensor_blue"/>
+
+  <!-- Camera: center of the lens, X forward (body convention) -->
+  <xacro:sensor_link name="camera_link" mesh="camera_link"
+                     xyz="0.2047 0 0.0358" rpy="0 0 0"
+                     box="0.01 0.068 0.03" mat="sensor_blue"/>
+
+  <!-- Optical frame for image topics: Z forward, X right, Y down -->
+  <link name="camera_optical_frame"/>
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_optical_frame"/>
+    <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+  </joint>
+
+  <!-- Ultrasonic: X = measuring direction (sensor_msgs/Range convention). The 1° draft tilt is ignored -->
+  <xacro:sensor_link name="us_front_left" mesh="us_front_left"
+                     xyz="0.2068 0.0618 0.0360" rpy="0 0 0"
+                     box="0.018 0.045 0.026" mat="sensor_red"/>
+  <xacro:sensor_link name="us_front_right" mesh="us_front_right"
+                     xyz="0.2068 -0.0618 0.0360" rpy="0 0 0"
+                     box="0.018 0.045 0.026" mat="sensor_red"/>
+  <xacro:sensor_link name="us_rear" mesh="us_rear"
+                     xyz="-0.2060 -0.0002 0.0570" rpy="0 0 ${pi}"
+                     box="0.018 0.045 0.026" mat="sensor_red"/>
+
+  <!-- IMU: assumes the board's X arrow points to robot +Y. TODO: check the arrow on the board (if wrong, change yaw) -->
+  <!-- IMU: 실측 확인. 보드 +Y = 로봇 앞, 보드 +X = 로봇 오른쪽 → yaw -90° -->
+  <xacro:sensor_link name="imu_link" mesh="imu_link"
+                     xyz="-0.12445 -0.06255 0.0227" rpy="0 0 ${-pi/2}"
+                     box="0.051 0.036 0.015" mat="sensor_blue"/>
+
+  <!-- ===================== Gazebo (next step) =====================
+       Add later: casters, ros2_control (diff_drive_controller) or the gz DiffDrive plugin,
+                  gpu_lidar / camera / imu sensor plugins
+  -->
+
+</robot>

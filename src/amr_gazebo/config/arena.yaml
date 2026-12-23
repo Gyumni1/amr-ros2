@@ -1,0 +1,19 @@
+# 데모 경기장 (지도 warekouse_map 에서 잰 위치, 단위 m, map 좌표)
+# 고치고 나서: ros2 run amr_gazebo make_arena.py
+#
+# 벽: 두 점 [x1, y1] -> [x2, y2] 을 잇는 곧은 벽 (두께는 선 가운데 기준)
+# style: outer = 회색 벽 + 노란 띠,  partition = 노란 칸막이
+walls:
+  - {name: left,   from: [-0.30, -2.56], to: [-0.30,  0.99], style: outer}
+  - {name: right,  from: [ 2.70, -2.56], to: [ 2.70,  0.99], style: outer}
+  - {name: top,    from: [-0.30,  0.99], to: [ 2.70,  0.99], style: outer}
+  - {name: bottom, from: [-0.30, -2.56], to: [ 2.70, -2.56], style: outer}
+  - {name: part_a, from: [ 0.20,  0.52], to: [ 1.55,  0.52], style: partition}
+  - {name: part_b, from: [ 2.05,  0.52], to: [ 2.50,  0.52], style: partition}
+
+wall_thickness: 0.05      # 지도 한 칸(5cm)과 같게
+wall_height: 0.30
+
+# 장애물 기둥 (창고 안전 기둥 모양: 노랑 + 검은 띠)
+pillars:
+  - {name: pillar1, x: 1.84, y: -0.74, radius: 0.06, height: 0.40}
